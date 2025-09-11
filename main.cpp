@@ -7,6 +7,10 @@
 #include "SerialInterface.hpp"
 #include "measurement.hpp"
 
+// --- Global Variables --- 
+MCP23017 adcExpander(ADC_PGA_GPIO_EXPANDER_ADDR);
+
+
 // --- Create Tasks Pinned to Relative Cores ---
 void createTasks(void)
 {
@@ -18,7 +22,7 @@ void createTasks(void)
                             &CTRL_VOL_GEN_TSK_HNDL,
                             CTRL_VOL_CORE);
 #ifdef _TEST_MODE_
-    Serial.println("Waveform generation tasks started on DAC1 (GPIO25).");
+    Serial.println("[TASK INIT] Waveform generation tasks started on DAC1 (GPIO25).");
 #endif
 
 	xTaskCreatePinnedToCore(serialCommandTask,
@@ -30,7 +34,7 @@ void createTasks(void)
 							SERIAL_CORE);
 
 #ifdef _TEST_MODE_
-	Serial.println("Serial command task started!");
+	Serial.println("[TASK INIT] Serial command task started!");
 #endif
 
 	xTaskCreatePinnedToCore(measurementTask,
@@ -41,7 +45,7 @@ void createTasks(void)
 							&MEAS_TSK_HNDL,
 							MEAS_CORE);
 #ifdef _TEST_MODE_
-	Serial.println("Measurement task started!");
+	Serial.println("[TASK INIT] Measurement task started!");
 #endif
 }
 
@@ -49,7 +53,7 @@ void createTasks(void)
 void initializeSPI(void)
 {
 #ifdef _TEST_MODE_
-	Serial.println("SPI initialization started!");
+	Serial.println("[SETUP] SPI initialization started!");
 #endif
 
 	Serial.begin(BAUDE_RATE);
@@ -61,7 +65,7 @@ void initializeSPI(void)
 	SPI.begin(SCLK, MISO, MOSI);   
 
 #ifdef _TEST_MODE_
-	Serial.println("SPI initialization ended!");
+	Serial.println("[SETUP] SPI initialization ended!");
 #endif
 }
 
@@ -69,13 +73,13 @@ void initializeSPI(void)
 void initializeI2C(void)
 {
 #ifdef _TEST_MODE_
-	Serial.println("I2C initialization started!");
-#endif
+	Serial.println("[SETUP] I2C initialization started!");
+#endif 
 
-	Wire.begin(SDA, SCK);
+	Wire.begin(SDA, SCL);
 
 #ifdef _TEST_MODE_
-	Serial.println("I2C initializaton ended!");
+	Serial.println("[SETUP] I2C initializaton ended!");
 #endif
 }
 // ************************
@@ -84,7 +88,7 @@ void initializeI2C(void)
 void setup() 
 {
 #ifdef _TEST_MODE_
-	Serial.println("Setup started!");
+	Serial.println("[SETUP] Setup started!");
 #endif
 
 	// Initialize SPI communication pins
@@ -97,7 +101,7 @@ void setup()
 	createTasks();
 
 #ifdef _TEST_MODE_
-	Serial.println("Setup Ended!");
+	Serial.println("[SETUP] Setup Ended!");
 #endif
 }
 

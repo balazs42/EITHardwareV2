@@ -81,14 +81,15 @@ void dac_invert_set(dac_channel_t channel, int invert)
     }
 }
 
-// task that handles the DAC
+/// @brief Task that handles the sinusoidal waveform generations via I2S + DMA
+/// @param pvParam 
 void signalGenerationTask(void* pvParam) 
 {
 	// Initialize sine wave generation on DAC1 channel
 	dac_cosine_enable(DAC_CHANNEL_1);
 	dac_output_enable(DAC_CHANNEL_1);
 
-	Serial.println("Starting signal generation task on DAC1.");
+	Serial.println("[EXCITATION TASK] Starting signal generation task on DAC1.");
 
     while(1)
 	{
